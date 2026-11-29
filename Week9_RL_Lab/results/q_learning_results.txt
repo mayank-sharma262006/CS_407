@@ -1,0 +1,27 @@
+== Q-learning: alpha 0.2, gamma 0.95, seed 7, 1500 episodes, epsilon 1 -> 0.05 linearly over episodes 0..1200 ==
+last 100 episodes: success 1.00, mean return 9.65, first episode reaching goal: 29
+epsilon at episodes 0, 600, 1200, 1499: [1.0, 0.525, 0.05, 0.05]
+
+Greedy evaluation (epsilon 0, no updates, ties -> lowest code):
+outcome success, steps 4, invalid moves 0, return 9.70
+t  action  position
+0  -       (2, 0)
+1  right   (2, 1)
+2  right   (2, 2)
+3  right   (2, 3)
+4  right   (2, 4)
+
+== Uniform random policy, 100 episodes, seed 7 ==
+{
+  "runs": 100,
+  "success_frac": 0.18,
+  "timeout_frac": 0.82,
+  "mean_steps_successful": 26.944444444444443,
+  "mean_invalid_per_run": 9.86
+}
+
+== Optional: no exploration (epsilon = 0 throughout) ==
+seed 7, eps=0:      last 100 episodes: success 1.00, mean return 9.70, first episode reaching goal: 2; greedy success in 4 steps, 0 invalid
+seed 7, eps-greedy: last 100 episodes: success 1.00, mean return 9.65, first episode reaching goal: 29; greedy success in 4 steps, 0 invalid
+seed 11, eps=0:      last 100 episodes: success 1.00, mean return 9.70, first episode reaching goal: 2; greedy success in 4 steps, 0 invalid
+seed 11, eps-greedy: last 100 episodes: success 1.00, mean return 9.66, first episode reaching goal: 7; greedy success in 4 steps, 0 invalid

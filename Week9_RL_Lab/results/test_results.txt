@@ -1,0 +1,86 @@
+== Task 4: single-robot environment, one action from a set position ==
+[PASS] (0, 0) up: got ((0, 0), -1.0, False, False), expected ((0, 0), -1.0, False, False)
+[PASS] (1, 1) right: got ((1, 1), -1.0, False, False), expected ((1, 1), -1.0, False, False)
+[PASS] (2, 1) right: got ((2, 2), -0.1, False, False), expected ((2, 2), -0.1, False, False)
+[PASS] (2, 1) wait: got ((2, 1), -0.1, False, False), expected ((2, 1), -0.1, False, False)
+[PASS] (2, 3) right: got ((2, 4), 10.0, True, False), expected ((2, 4), 10.0, True, False)
+[PASS] (2, 3) down: got ((3, 3), -0.1, False, False), expected ((3, 3), -0.1, False, False)
+[PASS] (2, 2) up: got ((2, 2), -1.0, False, False), expected ((2, 2), -1.0, False, False)
+[PASS] (4, 4) down: got ((4, 4), -1.0, False, False), expected ((4, 4), -1.0, False, False)
+
+== Task 4: 40-step cutoff is truncation, not termination ==
+[PASS] steps 1-39 neither terminated nor truncated: got True, expected True
+[PASS] step 40 flags (terminated, truncated): got (False, True), expected (False, True)
+[PASS] goal reached exactly on step 40 is termination only: got (True, False), expected (True, False)
+[PASS] waiting rollout stops after 40 steps as a timeout: got (40, 'timeout'), expected (40, 'timeout')
+
+== Task 4: synthetic Q-learning updates (alpha 0.2, gamma 0.95) ==
+[PASS] non-terminal: target: got 2.9, expected 2.9
+[PASS] non-terminal: updated Q(s, a): got np.float64(0.9), expected 0.9
+[PASS] non-terminal: only entry (s, a) changed: got [[0, 3]], expected [[0, 3]]
+[PASS] terminal, r = 5: target: got 5.0, expected 5.0
+[PASS] terminal, r = 5: updated Q(s, a): got np.float64(1.3199999999999998), expected 1.32
+[PASS] terminal, r = 5: only entry (s, a) changed: got [[0, 3]], expected [[0, 3]]
+[PASS] truncated (terminated flag False): target: got 2.9, expected 2.9
+[PASS] truncated (terminated flag False): updated Q(s, a): got np.float64(0.9), expected 0.9
+[PASS] truncated (terminated flag False): only entry (s, a) changed: got [[0, 3]], expected [[0, 3]]
+
+== Task 4: action selection ==
+[PASS] eps = 0 picks only tied best actions {1, 2, 4}: got [1, 2, 4], expected [1, 2, 4]
+[PASS] eps = 0 random tie-break uses each tied action (each > 900 of 3000): got True, expected True
+[PASS] eps = 1 uses all five actions uniformly (each 800-1200 of 5000): got True, expected True
+[PASS] greedy evaluation fixed tie-break -> lowest code: got 1, expected 1
+[PASS] epsilon schedule at episodes 0, 600, 1200, 1499: got [1.0, 0.525, 0.05, 0.05], expected [1.0, 0.525, 0.05, 0.05]
+[PASS] state index of (r, c) is 5r + c: got [0, 14, 23], expected [0, 14, 23]
+
+== Task 6: DQN loss on a hand-calculable batch (gamma 0.95) ==
+[PASS] targets [non-terminal, terminal, truncated]: got [2.9, 5.0, 2.9], expected [2.9, 5.0, 2.9]
+[PASS] Q(s, a) uses the recorded actions 0, 3, 2: got [0.4, 0.7, -0.3], expected [0.4, 0.7, -0.3]
+[PASS] MSE loss (float32, tolerance 1e-5): got 11.660000801086426, expected 11.659999999999998
+[PASS] targets carry no gradient: got False, expected False
+[PASS] no gradient reaches the target network: got True, expected True
+[PASS] output-bias gradient nonzero only for recorded actions: got [-1.6667, 0.0, -2.1333, -2.8667, 0.0], expected [-1.6667, 0.0, -2.1333, -2.8667, 0.0]
+
+== Task 6: replay buffer and training-loop bookkeeping ==
+[PASS] capacity respected after 5 pushes into 3 slots: got 3, expected 3
+[PASS] oldest overwritten: stored actions: got [2, 3, 4], expected [2, 3, 4]
+[PASS] optimizer updates in 1000 steps: got 126, expected 126
+[PASS] target syncs (every 50 updates): got 2, expected 2
+[PASS] terminal flag stored exactly when next state is the goal: got True, expected True
+[PASS] number of stored terminal flags = successful episodes: got 53, expected 53
+[PASS] some episodes were truncated (and stored as non-terminal): got True, expected True
+
+== Task 7: joint actions and state encoding ==
+[PASS] 25 joint actions round-trip: got True, expected True
+[PASS] j = 5*aA + aB for (right, left): got 17, expected 17
+[PASS] 50-input encoding: ones at 10 and 25 + 14: got [10, 39], expected [10, 39]
+
+== Task 7: two-robot collision and reward rules ==
+[PASS] (2,1),(2,3) right/left: same-cell collision at (2,2), old positions kept: got (((2, 1), (2, 3)), -10.0, True, True), expected (((2, 1), (2, 3)), -10.0, True, True)
+[PASS] (2,1),(2,2) right/left: swap collision: got (((2, 1), (2, 2)), -10.0, True, True), expected (((2, 1), (2, 2)), -10.0, True, True)
+[PASS] (2,1),(2,2) right/right: A follows B, allowed: got (((2, 2), (2, 3)), -0.1, False, False), expected (((2, 2), (2, 3)), -0.1, False, False)
+[PASS] (2,1),(2,2) up/wait: A steps aside, no collision: got (((1, 1), (2, 2)), -0.1, False, False), expected (((1, 1), (2, 2)), -0.1, False, False)
+[PASS] entering a waiting robot's cell is a collision: got (((2, 1), (2, 2)), -10.0, True, True), expected (((2, 1), (2, 2)), -10.0, True, True)
+[PASS] invalid move into a cell the other robot enters: same-cell collision: got (((1, 1), (2, 1)), -10.0, True, True), expected (((1, 1), (2, 1)), -10.0, True, True)
+[PASS] one invalid move: -0.1 - 1: got (((0, 0), (4, 4)), -1.1, False, False), expected (((0, 0), (4, 4)), -1.1, False, False)
+[PASS] two invalid moves: -0.1 - 2: got (((0, 0), (4, 4)), -2.1, False, False), expected (((0, 0), (4, 4)), -2.1, False, False)
+[PASS] A newly reaches goal: -0.1 + 5: got (((2, 4), (0, 0)), 4.9, False, False), expected (((2, 4), (0, 0)), 4.9, False, False)
+[PASS] both reach goals together: -0.1 + 10 + 5: got (((2, 4), (2, 0)), 14.9, True, False), expected (((2, 4), (2, 0)), 14.9, True, False)
+
+== Task 7: robot already at its goal ==
+[PASS] A at goal told to move left: stays, no repeat reward, its invalid not counted: got (((2, 4), (0, 0)), -0.1, False, False), expected (((2, 4), (0, 0)), -0.1, False, False)
+[PASS] A at goal told to move into a wall: no invalid penalty: got (((2, 4), (0, 0)), -0.1, False, False), expected (((2, 4), (0, 0)), -0.1, False, False)
+[PASS] five steps parked at goal give -0.1 each, never +5 again: got [-0.1, -0.1, -0.1, -0.1, -0.1], expected [-0.1, -0.1, -0.1, -0.1, -0.1]
+[PASS] B moving into parked A's cell is a collision: got (((2, 4), (2, 3)), -10.0, True, True), expected (((2, 4), (2, 3)), -10.0, True, True)
+[PASS] B arrives while A already home: -0.1 + 5 + 5, terminates: got (((2, 4), (2, 0)), 9.9, True, False), expected (((2, 4), (2, 0)), 9.9, True, False)
+
+== Task 7: two-robot truncation ==
+[PASS] both waiting for 40 joint steps: truncated, not terminated: got (False, True), expected (False, True)
+
+== Reference lengths by breadth-first search (analysis only; no learner uses this) ==
+[PASS] shortest single-robot route (2,0) -> (2,4): got 4, expected 4
+[PASS] shortest single-robot route (0,0) -> (2,4): got 6, expected 6
+[PASS] fewest collision-free joint steps, A (2,0), B (2,4): got 7, expected 7
+[PASS] fewest collision-free joint steps, A (0,0), B (4,4): got 9, expected 9
+
+0 failure(s)

@@ -13,6 +13,7 @@ from.
 | [Week3_Search](Week3_Search/) | A* and BFS, tests, heuristic investigation | `astar.py`, `bfs.py` | [REPORT.md](Week3_Search/REPORT.md) |
 | [Week4_Logic](Week4_Logic/) | Logical planning with BFS, optional Prolog verifier | `planner.py` | [REPORT.md](Week4_Logic/REPORT.md) |
 | [Week8_BN_Lab](Week8_BN_Lab/) | Bayesian networks and autoregressive language models (first- and second-order) | `first_order_model.py`, `second_order_model.py` | [REPORT.md](Week8_BN_Lab/REPORT.md) |
+| [Week9_RL_Lab](Week9_RL_Lab/) | Reinforcement learning: tabular Q-learning, DQN, two-robot collision avoidance | `q_learning.py`, `dqn.py`, `dqn_two_robots.py` | [REPORT.md](Week9_RL_Lab/REPORT.md) |
 ## Layout of a week folder
 
 | File | Purpose |
@@ -26,7 +27,7 @@ from.
 ## Running the code
 
 Weeks 2, 3, 4 and 8 need only Python 3 and its standard library. Week 1 needs
-PyTorch:
+PyTorch, and Week 9 needs PyTorch, NumPy and Matplotlib:
 
 ```
 python -m venv .venv
@@ -51,4 +52,5 @@ Code, working from the lab handouts. Each `PROMPT.md` records how. The results
 in each report are the output of actually running the code, and each lab
 includes checks that do not rely on the model's own account of its work:
 replaying returned paths and plans with separately written rules, comparing
-against answers worked out by hand, and finite-difference gradient checks.
+against answers worked out by hand, finite-difference gradient checks, and
+hand-calculated Q-learning and DQN targets.

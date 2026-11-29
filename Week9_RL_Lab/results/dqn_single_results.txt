@@ -1,0 +1,19 @@
+== DQN, one robot: 12000 env steps, seed 7 ==
+episodes 1266, optimizer updates 2876, target syncs 11
+last 50 training episodes: success 1.00, mean return 9.64
+mean loss, first 100 / last 100 updates: 0.5009 / 0.0064
+
+Greedy evaluation (epsilon 0, no updates):
+outcome success, steps 4, invalid moves 0, return 9.70
+t  action  position
+0  -       (2, 0)
+1  right   (2, 1)
+2  right   (2, 2)
+3  right   (2, 3)
+4  right   (2, 4)
+
+Q-table greedy route: [(2, 0), (2, 1), (2, 2), (2, 3), (2, 4)]
+DQN greedy route:     [(2, 0), (2, 1), (2, 2), (2, 3), (2, 4)]
+same route: True
+
+DQN Q-values at start (2, 0), actions up/down/left/right/wait: [7.329, 6.966, 6.679, 8.298, 7.668]
